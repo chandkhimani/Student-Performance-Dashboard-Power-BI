@@ -1,317 +1,458 @@
-<div align="center">
+ <div align="center">
 
-# -- ! Student Performance Dashboard ! --
-### *Interactive Power BI Dashboard for Academic & Behavioral Analytics*
+<!-- PROJECT LOGO: Add your logo image URL here, above the title -->
 
-[![Power BI](https://img.shields.io/badge/Power%20BI-Desktop-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com/)
-[![DAX](https://img.shields.io/badge/DAX-Measures%20%26%20KPIs-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://learn.microsoft.com/en-us/dax/)
-[![Data Model](https://img.shields.io/badge/Data%20Model-6%20Tables-4CAF50?style=for-the-badge&logo=databricks&logoColor=white)](https://powerbi.microsoft.com/)
-[![Analytics](https://img.shields.io/badge/Analytics-Academic%20%2B%20Behavioral-9C27B0?style=for-the-badge&logo=googleanalytics&logoColor=white)](https://powerbi.microsoft.com/)
+<img width="100" height="100" alt="S-LOGO" src="https://github.com/user-attachments/assets/b98c277a-11ca-4b8e-b719-cb4a271d17d8" />
 
-<br/>
 
-> *"Data tells the story of every student — a good dashboard makes sure someone listens."*
+# ✦ STUDENT PERFORMANCE DASHBOARD ✦
+
+### NEXT-GEN ACADEMIC & BEHAVIORAL ANALYTICS
+
+**An Interactive Power BI Dashboard | Data Analytics Project**
+
+<br>
+
+![Power BI](https://img.shields.io/badge/POWER%20BI-DASHBOARD-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-ANALYTICS-0078D4?style=for-the-badge&logo=microsoft)
+![Data Modeling](https://img.shields.io/badge/DATA-MODELING-4CAF50?style=for-the-badge)
+![Analytics](https://img.shields.io/badge/DOMAIN-ACADEMIC%20%26%20BEHAVIORAL-70071B?style=for-the-badge)
+
+<br>
+
+**ACADEMIC PERFORMANCE** &nbsp; ◆ &nbsp; **STUDENT BEHAVIOR** &nbsp; ◆ &nbsp; **ATTENDANCE ANALYTICS**
+
+<br>
+
+*“Data tells the story of every student — a good dashboard makes sure someone listens.”*
 
 </div>
 
 ---
 
-## 📋 Table of Contents
-
-- [📌 Overview](#-overview)
-- [🎯 Problem Statement](#-problem-statement)
-- [✨ Key Features](#-key-features)
-- [🏗️ Project Structure](#️-project-structure)
-- [🔄 Project Workflow](#-project-workflow)
-- [🎓 Part A — Academic Page](#-part-a--academic-page)
-- [🧭 Part B — Behavioral Page](#-part-b--behavioral-page)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📈 Results & Insights](#-results--insights)
-- [🏆 Advantages](#-advantages)
-- [📄 License](#-license)
-- [👤 Author](#-author)
-- [🙏 Acknowledgements](#-acknowledgements)
-
----
+# ◈ 01 — PROJECT INTRODUCTION
 
 ## 📌 Overview
 
-The **Student Performance Dashboard** is an interactive, two-page **Power BI** report built for school administrators. It combines exam scores, attendance and behavior records into one view, so staff can see how students, classes and subjects are performing without writing a single query. The report is designed at **1920 × 1080** with a light theme, gold icons, KPI cards and a side navigator for switching pages.
+The **Student Performance Dashboard** is an interactive two-page Business Intelligence project developed using Microsoft Power BI.
 
-This project is designed to:
-- Track **academic performance** by subject, class, term and exam type
-- Monitor **attendance** and **behavior** patterns across classes and months
-- Identify **top and bottom performing students** with rank and category
-- Practice **data modeling**, **DAX measures** and **dashboard design** in Power BI
+The dashboard integrates student scores, attendance records, and behavioral data into a unified analytical report. It enables school administrators to monitor academic performance, analyze attendance patterns, understand behavioral trends, and identify students who may need additional academic support.
 
----
+The project demonstrates practical skills in data modeling, DAX calculations, KPI development, data visualization, and interactive dashboard design.
 
-## 🎯 Problem Statement
+### 🎯 Project Vision
 
-> **Objective:** Build an interactive dashboard that gives school administrators a single view of student academic results, attendance and behavior.
-
-School data usually sits in separate sheets for scores, attendance and discipline, which makes it hard to spot struggling students or problem trends early. This dashboard brings them together in one data model, with slicers so any view can be narrowed down by class, section, subject or term.
-
-| 📂 Table | 📄 Type | 🔍 Description |
-|----------|---------|----------------|
-| Students | Dimension | Student name, class, section and class group |
-| Scores | Fact | Exam records by subject, term, exam type and grade |
-| Attendance | Fact | Daily attendance used to compute attendance % |
-| Behavior | Fact | Behavior records with type and sentiment |
-| Calendar | Dimension | Date table for monthly trend analysis |
-| MeasureTable | Measures | Holds all DAX measures and KPIs |
-
-The goal is to demonstrate **end-to-end BI skills** — from data model to measures to a clean, navigable report.
+To transform raw educational data into meaningful insights through an interactive and professionally designed Power BI dashboard.
 
 ---
 
-## ✨ Key Features
-
-| Feature | Description |
-|--------|-------------|
-| 📑 **2 Report Pages** | Academic and Behavioral pages with a shared layout and page navigator |
-| 🎛️ **4 Slicers per Page** | Filter by Class, Section, Subject and Term |
-| 🔢 **KPI Cards** | Total Students, Pass Rate, Avg Score %, Attendance %, Behavior Count, Positive Behavior %, Behavior Alerts |
-| 📊 **Subject vs Class Comparison** | Clustered column chart of average score by subject and class group |
-| 📈 **Term Trend** | Line chart of average score by term, split by exam type |
-| 🏅 **Top & Bottom Students** | Table with student rank, average %, and performance category |
-| 🍩 **Distribution Donuts** | Grade distribution (Academic) and behavior type distribution (Behavioral) |
-| 🗓️ **Monthly Behavior Trend** | Area chart of positive vs negative behavior over time |
-| 💡 **Key Insights Panel** | Written takeaways placed beside the behavior charts |
-| 🔒 **Focused Interactions** | Charts do not cross-filter the KPI cards, so headline numbers follow the slicers only |
-
----
-
-## 🏗️ Project Structure
-
-```
-📦 student-performance-dashboard/
-│
-├── 📄 Student_Perfromance_Dashboard.pbix   ← Power BI report (data model + 2 pages)
-│
-└── 📄 README.md                            ← Project documentation
-```
-
----
-
-## 🔄 Project Workflow
-
-```
-Raw Student Data
-      │
-      ▼
-┌─────────────────────────────┐
-│   Load Tables               │  ← Students / Scores / Attendance / Behavior / Calendar
-└────────────┬────────────────┘
-             │
-             ▼
-┌─────────────────────────────┐
-│   Build Data Model          │  ← Relationships + MeasureTable (DAX)
-└────────────┬────────────────┘
-             │
-     ┌───────┴────────┐
-     ▼                ▼
-┌─────────────┐   ┌──────────────────┐
-│  Page 1     │   │     Page 2       │
-│  Academic   │   │   Behavioral     │
-└──────┬──────┘   └────────┬─────────┘
-       │                   │
-       ▼                   ▼
-┌─────────────────────────────┐
-│  Slicers: Class · Section   │
-│  Subject · Term             │
-└────────────┬────────────────┘
-             │
-             ▼
-   KPI Cards + Charts Update
-             │
-             ▼
-   Insights for School Admin ✅
-```
-
----
-
-## 🎓 Part A — Academic Page
-
-### 📝 1. What does this page show?
-
-The **Academic Analytics** page answers: *how are students performing, in which subjects and classes, and who needs attention?* It opens with four KPI cards and three charts, followed by a student ranking table.
-
----
-
-### 🗺️ 2. Visuals — Overview
-
-| Visual | Type | Fields Used |
-|--------|------|-------------|
-| 🔢 Total Students | KPI Card | `Total Students` |
-| ✅ Pass Rate | KPI Card | `Pass Rate` |
-| 📊 Avg Score % | KPI Card | `Avg Score %` |
-| 🗓️ Attendance % | KPI Card | `Attendance %` |
-| 📊 Average Score by Subject and Class | Clustered Column | `Subject`, `Class Group`, `Avg Score %` |
-| 🍩 Grade Distribution | Donut | `Grade`, `Exam Records` |
-| 📈 Trend by Term | Line Chart | `Term`, `ExamType`, `Avg Score %` |
-| 🏅 Top & Bottom Students | Table | `Student Rank`, `Name`, `Class`, `Student Avg %`, `Performance Category` |
-
----
-
-### 🎛️ 3. Slicers
-
-> Four slicers sit along the top and filter every visual on the page.
-
-| Slicer | Source Column |
-|--------|---------------|
-| Class | `Students[Class]` |
-| Section | `Students[Section]` |
-| Subject | `Scores[Subject]` |
-| Term | `Scores[Term]` |
-
----
-
-### 🏅 4. Top & Bottom Students
-
-> Ranks students by their average percentage and labels each with a performance category.
-
-**Columns shown:**
-```
-Student Rank | Name | Class | Student Avg % | Performance Category
-```
-
----
-
-## 🧭 Part B — Behavioral Page
-
-### 🔍 5. What does this page show?
-
-The **Behavioral Analytics** page answers: *how often do behavior incidents occur, which classes are affected, and is the trend improving?* It uses the same four slicers as the Academic page.
-
----
-
-### 🗺️ 6. Visuals — Overview
-
-| Visual | Type | Fields Used |
-|--------|------|-------------|
-| 🔢 Behavior Count | KPI Card | `Behavior Count` |
-| 👍 Positive Behavior % | KPI Card | `Positive Behavior %` |
-| 🚨 Behavior Alerts | KPI Card | `Behavior Alerts` |
-| 🗓️ Attendance % | KPI Card | `Attendance %` |
-| 📊 Behavior Count by Class | Clustered Column | `Class Label`, `Sentiment`, `Behavior Count` |
-| 🍩 Behavior Type Distribution | Donut | `BehaviorType`, `Behavior Count` |
-| 📈 Monthly Behavior Trend | Area Chart | `Date` (Calendar), `Sentiment`, `Behavior Count` |
-| 💡 Key Insights | Text Panel | Written summary of the findings |
-
----
-
-### 💡 7. Key Insights Panel
-
-> Findings written on the dashboard itself:
-
-```
-• 39.9% of records are positive; 60.1% need attention.
-• Disruptive is the most frequent type (20.5% of records).
-• Class 1 has the most records (692); Class 7 the fewest (428).
-• Best month ... Apr 25 (43% of that month).
-• Attendance averages 90.0% with 9,952 absent days.
-```
-
----
-
-## 🛠️ Tech Stack
-
-| Tool | Version | Purpose |
-|------|---------|---------|
-| 📊 **Power BI Desktop** | Latest | Report authoring and data modeling |
-| 🧮 **DAX** | Built-in | Measures such as Pass Rate, Avg Score %, Attendance %, Student Rank |
-| 🗃️ **Data Model** | 6 tables | Students, Scores, Attendance, Behavior, Calendar, MeasureTable |
-| 🎨 **Fluent 2 Theme** | Built-in | Base theme with a light `#EEF1F6` page background |
-| 🧭 **Page Navigator** | Built-in | Switching between Academic and Behavioral pages |
-| 🖼️ **Custom Icons** | PNG | Gold and white icons for the header and sections |
-
----
-
-## 📈 Results & Insights
-
-After opening the report, the following outputs are available:
-
-- ✅ **Academic Overview** — Pass rate, average score and attendance at a glance
-- 📊 **Subject & Class Comparison** — Average scores by subject for each class group
-- 📈 **Term Trend** — Score movement across terms for each exam type
-- 🏅 **Student Ranking** — Top and bottom students with rank and category
-- 🧭 **Behavior Monitoring** — Behavior count, positive share and alerts by class and month
-- 🗓️ **Attendance** — Average attendance of **90.0%** with **9,952** absent days
-
----
-
-## 🏆 Advantages
-
-| Advantage | Detail |
-|-----------|--------|
-| 🎓 **Single View** | Scores, attendance and behavior in one report |
-| 🎛️ **Easy Filtering** | Class, Section, Subject and Term slicers on both pages |
-| 🔄 **Reusable Model** | A dedicated MeasureTable keeps all DAX measures in one place |
-| 👀 **Early Warning** | Top/bottom ranking and behavior alerts highlight students who need support |
-| 🖥️ **Clean Layout** | Consistent 1920 × 1080 design with KPI cards and a page navigator |
-| 🧪 **Extensible** | Easy to add new pages, such as Attendance or Teacher analysis |
-| 📖 **Readable Insights** | Key insights written directly on the dashboard |
-| 🛡️ **Stable KPIs** | Headline cards respond to slicers only, not to chart clicks |
-
----
-
-
-## Academic page
-<img src="Icons/Academic page.png">
-
----
-
-## Behavioral page
-
-<img src="Icons/Behavioral page.png">
-
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
-
-```
-MIT License — Free to use, modify, and distribute with attribution.
-```
-
----
-
-## 👤 Author
+# ◈ 02 — PROJECT AT A GLANCE
 
 <div align="center">
 
-### Divyesh Jadav
-
-[![GitHub](https://img.shields.io/badge/GitHub-yourhandle-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yourhandle)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/your-profile/)
-
-> *"Every dashboard starts with a question — and ends with a better decision."*
-
-**🎓 Role:** Data Analyst | Power BI Enthusiast \
-**📍 Location:** India\
-**🛠️ Skills:** Power BI · DAX · Data Modeling · Dashboard Design · Data Visualization
+| PROJECT COMPONENT | DETAILS |
+|:---:|:---:|
+| 📊 Report Pages | **02** |
+| 🗂️ Model Tables | **06** |
+| 🎓 Academic Analytics | **01 Page** |
+| 🧭 Behavioral Analytics | **01 Page** |
+| 🛠️ Platform | **Microsoft Power BI** |
+| 📅 Dashboard Design | **1920 × 1080** |
 
 </div>
 
 ---
 
-## 🙏 Acknowledgements
+# ◈ 03 — BUSINESS PROBLEM & OBJECTIVES
 
-Special thanks to the following resources and communities that made this project possible:
+## 🎯 Problem Statement
 
-- 📚 [Power BI Documentation](https://learn.microsoft.com/en-us/power-bi/) — Official Power BI reference
-- 🧮 [DAX Guide](https://dax.guide/) — Complete DAX function reference
-- 🎨 [Power BI Report Design Guidance](https://learn.microsoft.com/en-us/power-bi/guidance/) — Layout and design best practices
-- 🖥️ [Microsoft Learn — Power BI](https://learn.microsoft.com/en-us/training/powerplatform/power-bi) — Beginner to advanced courses
-- 💬 [Power BI Community](https://community.fabric.microsoft.com/) — Problem-solving support
-- 📖 [Kaggle Learn](https://www.kaggle.com/learn) — Data and analytics courses
+Schools maintain academic scores, attendance, and behavioral records in separate datasets. Analyzing these records individually makes it difficult to identify performance patterns and understand student progress.
+
+This project addresses the challenge by combining these datasets into a unified Power BI dashboard.
+
+### Project Objectives
+
+- Monitor student academic performance.
+- Analyze subject-wise and class-wise average scores.
+- Track pass rate and attendance percentage.
+- Identify top and bottom-performing students.
+- Monitor behavioral patterns and alerts.
+- Analyze positive and negative behavior trends.
+- Provide interactive filtering using Class, Section, Subject, and Term.
+- Present insights through professional visualizations.
+
+---
+
+# ◈ 04 — DASHBOARD SHOWCASE
+
+## 🎓 PART A — ACADEMIC ANALYTICS
+
+<div align="center">
+
+### PAGE 01 — ACADEMIC PERFORMANCE
+
+<!-- ADD YOUR ACADEMIC PAGE SCREENSHOT HERE -->
+
+<img width="579" height="330" alt="PG-1" src="https://github.com/user-attachments/assets/d80dfd14-0e7f-45b5-a35e-94db6c07b369" />
+
+
+*Academic performance, student ranking, subject comparison, and attendance insights.*
+
+</div>
+
+### 📊 What This Page Delivers
+
+| VISUALIZATION | CHART TYPE | ANALYTICAL PURPOSE |
+|---|---|---|
+| Total Students | KPI Card | Displays total student count |
+| Pass Rate | KPI Card | Measures academic success |
+| Average Score % | KPI Card | Tracks overall academic performance |
+| Attendance % | KPI Card | Monitors student attendance |
+| Average Score by Subject and Class | Clustered Column Chart | Compares academic performance |
+| Grade Distribution | Donut Chart | Displays exam grade distribution |
+| Trend by Term | Line Chart | Tracks performance over terms |
+| Top & Bottom Students | Data Table | Displays student rankings |
+
+### 🎛️ Interactive Slicers
+
+- Class
+- Section
+- Subject
+- Term
+
+---
+
+## 🧭 PART B — BEHAVIORAL ANALYTICS
+
+<div align="center">
+
+### PAGE 02 — STUDENT BEHAVIOR
+
+<!-- ADD YOUR BEHAVIORAL PAGE SCREENSHOT HERE -->
+
+<img width="579" height="330" alt="PG-2" src="https://github.com/user-attachments/assets/218c492c-8d2e-406a-9ca0-d3e60523ca86" />
+
+*Behavior monitoring, sentiment analysis, attendance tracking, and behavioral trends.*
+
+</div>
+
+### 🔍 What This Page Delivers
+
+| VISUALIZATION | CHART TYPE | ANALYTICAL PURPOSE |
+|---|---|---|
+| Behavior Count | KPI Card | Tracks behavioral records |
+| Positive Behavior % | KPI Card | Measures positive behavior share |
+| Behavior Alerts | KPI Card | Highlights records requiring attention |
+| Attendance % | KPI Card | Monitors attendance |
+| Behavior Count by Class | Clustered Column Chart | Compares behavior across classes |
+| Behavior Type Distribution | Donut Chart | Analyzes behavior categories |
+| Monthly Behavior Trend | Area Chart | Tracks behavior over time |
+| Key Insights Panel | Text Panel | Displays analytical findings |
+
+### 💡 Dashboard Insights
+
+- Positive and negative behavior distribution.
+- Most frequent behavioral categories.
+- Class-wise behavioral comparison.
+- Monthly behavioral trends.
+- Attendance-related insights.
+
+*Note: Insights are based on the current dataset and selected dashboard filters.*
+
+---
+
+# ◈ 05 — DATASET ARCHITECTURE
+
+## 🗂️ Data Model Information
+
+The Power BI data model contains six major components.
+
+| MODEL COMPONENT | ROLE |
+|---|---|
+| Students | Student information and class details |
+| Scores | Academic exam records |
+| Attendance | Daily attendance information |
+| Behavior | Behavioral records and sentiment |
+| Calendar | Date dimension for trend analysis |
+| MeasureTable | Centralized DAX measures and KPIs |
+
+---
+
+# ◈ 06 — PROJECT WORKFLOW
+
+## 🔄 End-to-End Analytics Pipeline
+
+```text
+         RAW STUDENT DATA
+                |
+                ▼
+       ┌────────────────────┐
+       │   DATA COLLECTION  │
+       │     CSV Files      │
+       └─────────┬──────────┘
+                 |
+                 ▼
+       ┌────────────────────┐
+       │   DATA MODELING    │
+       │ Tables & Relations│
+       └─────────┬──────────┘
+                 |
+                 ▼
+       ┌────────────────────┐
+       │  DAX CALCULATIONS  │
+       │   KPIs & Measures  │
+       └─────────┬──────────┘
+                 |
+          ┌──────┴──────┐
+          ▼             ▼
+   ┌────────────┐ ┌─────────────┐
+   │ ACADEMIC   │ │ BEHAVIORAL  │
+   │ ANALYTICS  │ │ ANALYTICS   │
+   └─────┬──────┘ └──────┬──────┘
+         |               |
+         └───────┬───────┘
+                 ▼
+       ┌────────────────────┐
+       │ INTERACTIVE REPORT │
+       │ SLICERS & VISUALS  │
+       └─────────┬──────────┘
+                 |
+                 ▼
+       EDUCATIONAL INSIGHTS
+```
+
+---
+
+# ◈ 07 — TECHNOLOGY STACK
+
+| TECHNOLOGY | APPLICATION |
+|---|---|
+| Microsoft Power BI Desktop | Dashboard development |
+| Power Query | Data transformation |
+| DAX | Analytical calculations |
+| Data Modeling | Relationships and data organization |
+| CSV | Dataset format |
+| Fluent 2 Theme | Dashboard styling |
+| GitHub | Project hosting and documentation |
+
+### ⚡ Core Power BI Concepts
+
+- Data Transformation
+- Data Modeling
+- DAX Measures
+- KPI Development
+- Interactive Slicers
+- Data Visualization
+- Dashboard Navigation
+- Analytical Reporting
+
+---
+
+# ◈ 08 — ANALYTICAL CAPABILITIES
+
+## 📈 Business Intelligence Insights
+
+**01 — Academic Performance**
+
+Understand student scores and pass rate.
+
+**02 — Subject Intelligence**
+
+Compare academic results across subjects.
+
+**03 — Student Ranking**
+
+Identify top and bottom-performing students.
+
+**04 — Attendance Analytics**
+
+Monitor attendance percentage and absent days.
+
+**05 — Behavioral Intelligence**
+
+Understand behavior types and sentiment distribution.
+
+**06 — Monthly Trend Analysis**
+
+Explore changes in behavior over time.
+
+**07 — Class-Level Comparison**
+
+Analyze academic and behavioral performance across classes.
+
+---
+
+# ◈ 09 — KEY PROJECT FEATURES
+
+| FEATURE | DESCRIPTION |
+|---|---|
+| Interactive Dashboard | Two analytical report pages |
+| KPI Monitoring | Student, score, attendance, and behavior metrics |
+| Dynamic Filtering | Class, Section, Subject, and Term |
+| Academic Analytics | Subject and class comparisons |
+| Behavioral Analytics | Behavior distribution and trends |
+| Student Ranking | Top and bottom student performance |
+| Attendance Analysis | Attendance percentage and absent days |
+| Consistent UI | Professional 1920 × 1080 dashboard layout |
+
+---
+
+# ◈ 10 — PROJECT STRUCTURE
+
+```text
+Student-Performance-Dashboard/
+│
+├── Student_Performance_Dashboard.pbix
+│
+├── Icons/
+│   ├── Academic page.png
+│   └── Behavioral page.png
+│
+├── assets/
+│
+├── README.md
+│
+└── LICENSE
+```
+
+*Update this structure if your actual repository contains additional folders or files.*
+
+---
+
+# ◈ 11 — HOW TO RUN THE PROJECT
+
+## 🚀 Getting Started
+
+**Step 01 — Clone the Repository**
+
+```bash
+git clone https://github.com/chandkhimani/Student-Performance-Dashboard-Power-BI.git
+```
+
+**Step 02 — Open the Project Folder**
+
+```bash
+cd Student-Performance-Dashboard-Power-BI
+```
+
+**Step 03 — Open Power BI File**
+
+Open the `.pbix` file using Microsoft Power BI Desktop.
+
+**Step 04 — Refresh Data**
+
+If Power BI requests data source paths, configure them and refresh the report.
+
+**Step 05 — Explore the Dashboard**
+
+Navigate between Academic and Behavioral pages and use the available slicers.
+
+---
+
+# ◈ 12 — SKILLS DEMONSTRATED
+
+<div align="center">
+
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Calculations-0078D4?style=flat-square)
+![Data Cleaning](https://img.shields.io/badge/Data-Cleaning-70071B?style=flat-square)
+![Data Modeling](https://img.shields.io/badge/Data-Modeling-4CAF50?style=flat-square)
+![Visualization](https://img.shields.io/badge/Data-Visualization-FC5A0A?style=flat-square)
+
+</div>
+
+- Data Analytics
+- Power BI
+- Power Query
+- DAX Calculations
+- Data Modeling
+- Business Intelligence
+- KPI Development
+- Dashboard Design
+- Data Visualization
+- Analytical Thinking
+
+---
+
+# ◈ 13 — FUTURE ENHANCEMENTS
+
+- Attendance-focused analytical page.
+- Teacher performance analysis.
+- Advanced student performance forecasting.
+- Additional behavioral trend analysis.
+- Drill-through student profiles.
+- Automated data refresh.
+- More advanced academic KPIs.
+
+---
+
+# ◈ 14 — ABOUT THE DEVELOPER
+
+<div align="center">
+
+## 👩‍💻 CHAND KHIMANI
+
+### BCA FINAL YEAR STUDENT
+
+**Data Analytics | Power BI | Business Intelligence**
+
+Currently exploring Data Analytics and building practical projects to strengthen my knowledge of data visualization, analytical thinking, and business intelligence.
+
+**Academic Mentor:** Mr. Girish Gondaliya
+
+**Project:** Student Performance Dashboard
+
+**Location:** India
+
+</div>
+
+---
+
+# ◈ 15 — ACKNOWLEDGEMENTS
+
+I would like to express my sincere gratitude to **Mr. Girish Gondaliya** for his valuable guidance, encouragement, and support throughout this learning journey.
+
+I am also thankful to the learning resources and communities that helped me develop my understanding of Power BI and Data Analytics.
+
+**Learning Resources:**
+
+- [Microsoft Power BI Documentation](https://learn.microsoft.com/en-us/power-bi/)
+- [Microsoft DAX Documentation](https://learn.microsoft.com/en-us/dax/)
+- [Microsoft Learn — Power BI](https://learn.microsoft.com/en-us/training/powerplatform/power-bi)
+- [DAX Guide](https://dax.guide/)
+- [Power BI Community](https://community.fabric.microsoft.com/)
 
 ---
 
 <div align="center">
 
+# ✨ THANK YOU FOR VISITING! ✨
+
+### Every student has potential.
+### Every number has a meaning.
+### Every insight creates an opportunity.
+
+**BUILT WITH PASSION • POWERED BY DATA • CREATED WITH POWER BI**
+
+<br>
+
+### — CHAND KHIMANI —
+
+**BCA Final Year | Aspiring Data Analyst**
+
+<br>
+
+![Made With](https://img.shields.io/badge/Made%20With-❤️%20%26%20Power%20BI-E91E63?style=for-the-badge)
+
+*Thank you for taking the time to explore my work!*
+
+</div>
+
 ---
 
-*Made with ❤️ and ☕ — Last updated: 3 November, 2026*
+<div align="center">
+
+<sub>STUDENT PERFORMANCE DASHBOARD | POWER BI PROJECT</sub>
 
 </div>
